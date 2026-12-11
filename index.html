@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusDesk — Student Management</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="logo" href="#"><span class="logo-icon">C</span><span>CampusDesk<small>STUDENT PORTAL</small></span></a>
+  <p class="nav-label">WORKSPACE</p>
+  <a class="nav active" href="#dashboard" data-page="dashboard"><span>▦</span> Dashboard</a>
+  <a class="nav" href="#students" data-page="students"><span>♙</span> Students</a>
+  <a class="nav" href="#attendance" data-page="attendance"><span>✓</span> Attendance</a>
+  <div class="sidebar-bottom"><div class="avatar">AD</div><div><b>Admin User</b><small>Administrator</small></div><span class="online"></span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><p class="kicker">OVERVIEW</p><h1 id="page-title">Dashboard</h1></div><div class="top-right"><span id="date-label"></span><button class="btn primary" id="add-student">＋ Add student</button></div></header>
+<section class="page" id="dashboard-page">
+  <div class="hero"><div><span class="hero-tag">CAMPUS AT A GLANCE</span><h2>Good morning, Admin 👋</h2><p>Here’s the latest overview of your students and attendance.</p></div><div class="hero-art">✦</div></div>
+  <div class="metrics">
+    <article><div class="metric-top"><span>Total students</span><i class="ico violet">♙</i></div><strong id="total-count">0</strong><small>Registered students</small></article>
+    <article><div class="metric-top"><span>Present today</span><i class="ico green">✓</i></div><strong id="present-count">0</strong><small>Marked present</small></article>
+    <article><div class="metric-top"><span>Absent today</span><i class="ico orange">—</i></div><strong id="absent-count">0</strong><small>Need follow-up</small></article>
+    <article><div class="metric-top"><span>Courses</span><i class="ico blue">▤</i></div><strong id="course-count">0</strong><small>Active courses</small></article>
+  </div>
+  <div class="section-title"><div><p class="kicker">DIRECTORY</p><h2>Recently added students</h2></div><a href="#students" data-page="students">View all students →</a></div>
+  <div class="table-card"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>COURSE</th><th>YEAR</th><th>STATUS</th></tr></thead><tbody id="recent-table"></tbody></table></div>
+</section>
+<section class="page hidden" id="students-page">
+  <div class="section-title page-title"><div><p class="kicker">STUDENT DIRECTORY</p><h2>All students</h2><p class="sub">Add, search and manage student records.</p></div><button class="btn primary" id="add-student-2">＋ Add student</button></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="⌕  Search by name, ID or course..."><select id="course-filter"><option value="">All courses</option></select></div>
+  <div class="table-card"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>EMAIL</th><th>COURSE</th><th>YEAR</th><th>ACTION</th></tr></thead><tbody id="students-table"></tbody></table></div>
+</section>
+<section class="page hidden" id="attendance-page">
+  <div class="section-title page-title"><div><p class="kicker">DAILY REGISTER</p><h2>Attendance</h2><p class="sub">Mark students present or absent for today.</p></div><span class="date-chip" id="attendance-date"></span></div>
+  <div class="table-card"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>COURSE</th><th>MARK ATTENDANCE</th></tr></thead><tbody id="attendance-table"></tbody></table></div>
+</section>
+<footer>CampusDesk <span>Student management demo · Data stays in this browser</span></footer>
+</main>
+<dialog id="student-dialog"><form id="student-form" method="dialog">
+  <div class="modal-head"><div><p class="kicker">STUDENT RECORD</p><h2>Add a student</h2></div><button type="button" class="close" data-close>×</button></div>
+  <label>Full name<input name="name" required placeholder="e.g. Aanya Sharma"></label>
+  <label>Email address<input name="email" type="email" required placeholder="student@example.com"></label>
+  <div class="two"><label>Student ID<input name="sid" required placeholder="e.g. STU-105"></label><label>Year<select name="year"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></label></div>
+  <label>Course<input name="course" required placeholder="e.g. Computer Science"></label>
+  <div class="modal-actions"><button type="button" class="btn pale" data-close>Cancel</button><button class="btn primary">Save student</button></div>
+</form></dialog>
+<div id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
